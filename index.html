@@ -72,7 +72,7 @@
         @keyframes floatHero { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         
-        .hero .subtitle { font-size: 1.4rem; color: var(--text-muted); margin-bottom: 40px; font-weight: 300; max-width: 700px; margin: 0 auto; }
+        .hero .subtitle { font-size: 1.4rem; color: var(--text-muted); margin-bottom: 40px; font-weight: 300; max-width: 700px; margin: 0 auto 40px auto; }
         
         .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
         .btn { padding: 16px 36px; font-size: 1.1rem; font-weight: 700; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; transition: all 0.3s; }
@@ -93,7 +93,7 @@
         .feature-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: #fff; }
         .feature-card p { color: var(--text-muted); font-size: 1rem; }
 
-        /* --- CAROUSEL / SLIDER STYLES UPDATED --- */
+        /* --- CAROUSEL / SLIDER STYLES --- */
         .screenshots { margin: 100px 0; position: relative; }
         
         .slider-wrapper {
@@ -107,20 +107,19 @@
             gap: 40px;
             overflow-x: auto;
             padding: 60px 20px;
-            cursor: grab; /* Cursore mano aperta */
-            scroll-behavior: smooth; /* Smooth scroll per le frecce */
-            /* Hide Scrollbar */
+            cursor: grab;
+            scroll-behavior: smooth;
             scrollbar-width: none; /* Firefox */
             -ms-overflow-style: none; /* IE/Edge */
             perspective: 1000px;
         }
         
         .screenshots-slider.dragging {
-            cursor: grabbing; /* Cursore mano chiusa mentre trascini */
-            scroll-behavior: auto; /* Disabilita smooth scroll durante il drag per reattività */
+            cursor: grabbing;
+            scroll-behavior: auto;
         }
 
-        .screenshots-slider::-webkit-scrollbar { display: none; /* Chrome/Safari */ }
+        .screenshots-slider::-webkit-scrollbar { display: none; }
 
         .screenshot-item {
             flex: 0 0 500px;
@@ -130,13 +129,11 @@
             border: 1px solid rgba(255,255,255,0.1);
             transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
-            /* Default state: slightly smaller and transparent */
             transform: scale(0.9);
             opacity: 0.6;
             filter: blur(1px);
         }
 
-        /* Active/Center item style */
         .screenshot-item.active {
             transform: scale(1.1);
             opacity: 1;
@@ -146,7 +143,7 @@
             z-index: 10;
         }
 
-        .screenshot-item img { width: 100%; height: auto; display: block; pointer-events: none; /* Evita drag dell'immagine stessa */ }
+        .screenshot-item img { width: 100%; height: auto; display: block; pointer-events: none; }
         
         .screenshot-badge {
             position: absolute; bottom: 15px; left: 15px; background: rgba(0,0,0,0.7);
@@ -175,21 +172,35 @@
         .arrow-prev { left: 0; }
         .arrow-next { right: 0; }
 
-        /* Pricing & Steps & Footer (Standard) */
-        .pricing-card { background: linear-gradient(180deg, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.95) 100%); border: 1px solid var(--primary); box-shadow: 0 0 50px rgba(56, 189, 248, 0.15); border-radius: 30px; padding: 50px; max-width: 480px; margin: 0 auto; position: relative; text-align: center; }
-        .promo-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--secondary); color: white; padding: 8px 25px; border-radius: 50px; font-weight: 700; box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4); font-size: 0.9rem; text-transform: uppercase; }
-        .price { font-size: 4.5rem; font-weight: 800; color: #fff; margin: 20px 0; line-height: 1; }
-        .price span { font-size: 1.5rem; color: var(--text-muted); font-weight: 500; }
-        .price-features li { padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-light); display: flex; align-items: center; gap: 15px; text-align: left; }
-        .price-features li svg { width: 20px; height: 20px; fill: var(--success); flex-shrink: 0; }
+        /* Guida all'Attivazione & Immagini Guida */
+        .how-to-buy { margin: 100px 0; background: linear-gradient(180deg, rgba(30,41,59,0.5) 0%, rgba(15,23,42,0.5) 100%); border-radius: 30px; padding: 60px 40px; border: 1px solid rgba(255,255,255,0.05); text-align: center; }
         
-        .how-to-buy { margin: 100px 0; background: linear-gradient(180deg, rgba(30,41,59,0.5) 0%, rgba(15,23,42,0.5) 100%); border-radius: 30px; padding: 60px; border: 1px solid rgba(255,255,255,0.05); }
-        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 50px; }
-        .step { position: relative; z-index: 1; text-align: left; }
-        .step-number { font-size: 4rem; font-weight: 900; color: rgba(255,255,255,0.05); position: absolute; top: -30px; right: 0; z-index: -1; line-height: 1; }
-        .step h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.3rem; }
-        .step p { font-size: 0.95rem; color: var(--text-muted); }
+        .guide-images {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 35px 0 40px 0;
+        }
 
+        .guide-images img {
+            max-width: 100%;
+            width: 480px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .guide-images img:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Footer */
         .footer { margin-top: 80px; padding: 60px 0 30px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
         .footer-links a { margin: 0 15px; color: var(--text-muted); text-decoration: none; transition: 0.3s; }
         .footer-links a:hover { color: var(--primary); }
@@ -210,10 +221,10 @@
             .navbar { flex-direction: column; gap: 20px; padding: 20px; }
             .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center; }
             .btn { width: 100%; justify-content: center; }
-            .pricing-card { padding: 30px; }
             .slider-wrapper { padding: 0 10px; }
             .screenshot-item { flex: 0 0 80vw; }
-            .slider-arrow { display: none; /* Nascondi frecce su mobile, usa swipe */ }
+            .slider-arrow { display: none; }
+            .how-to-buy { padding: 40px 20px; }
         }
     </style>
 </head>
@@ -236,7 +247,6 @@
             <div class="nav-links">
                 <a href="#features">Funzionalità</a>
                 <a href="#screenshots">Anteprima</a>
-                <a href="#pricing">Licenza</a>
                 <a href="#how-to-buy">Guida</a>
             </div>
         </nav>
@@ -246,8 +256,8 @@
             <img src="logo.jpg" alt="BsTop Manager Logo" class="hero-main-logo">
             <p class="subtitle">Trasforma il tuo PC Windows. Ottimizza i processi, blinda la sicurezza e libera la vera potenza del tuo hardware con un click.</p>
             <div class="cta-buttons">
-                <a href="https://bytestoretech.sumupstore.com/prodotto/bstop-manager-la-suite-definitiva-per-l-ottimizzazione-di-windows-1" class="btn btn-primary" target="_blank">🛒 Acquista Licenza</a>
-                <a href="https://kdrive.infomaniak.com/app/share/1609874/ae2bf9ee-22ef-464e-846b-e8f4450bd372" class="btn btn-secondary" target="_blank">⬇️ Scarica la Demo</a>
+                <a href="https://bytestoretech.sumupstore.com/categoria/bstop-pro" class="btn btn-primary" target="_blank">🛒 Abbonati</a>
+                <a href="https://kdrive.infomaniak.com/app/share/1609874/cd9029e4-e6aa-4001-ac91-f8031f3e3b7f/files/261" class="btn btn-secondary" target="_blank">⬇️ Scarica la Demo</a>
             </div>
         </section>
 
@@ -264,7 +274,7 @@
             </div>
         </section>
 
-        <!-- Screenshots Section UPDATED -->
+        <!-- Screenshots Section -->
         <section class="screenshots" id="screenshots">
             <div class="section-header">
                 <span>Interfaccia</span>
@@ -277,7 +287,6 @@
                 <div class="slider-arrow arrow-next" id="nextBtn">&#10095;</div>
 
                 <div class="screenshots-slider" id="slider">
-                    <!-- Sostituisci i link con le immagini reali -->
                     <div class="screenshot-item" data-src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/90d10007-688f-40a1-a1f5-3cbe71aaedf1">
                         <img src="im6.png" alt="Interfaccia Principale">
                         <div class="screenshot-badge">Supporto</div>
@@ -317,34 +326,16 @@
             <p style="text-align: center; margin-top: 15px; color: var(--text-muted);">👆 Trascina o usa le frecce, clicca per ingrandire</p>
         </section>
 
-        <!-- Pricing -->
-        <section class="pricing" id="pricing">
-            <div class="section-header"><span>Offerta Limitata</span><h2>Scegli il Piano Lifetime</h2></div>
-            <div class="pricing-card">
-                <div class="promo-badge">🔥 Best Seller</div>
-                <h3>Licenza PRO</h3>
-                <div class="price">39<span>,99 €</span></div>
-                <p style="color: var(--text-muted); margin-bottom: 30px;">Pagamento unico. Nessun abbonamento mensile.</p>
-                <ul class="price-features">
-                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Licenza a vita per 1 PC</li>
-                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 6 Mesi di Aggiornamenti Gratuiti</li>
-                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Accesso a TUTTE le funzionalità</li>
-                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Supporto Prioritario ByteStoreTech</li>
-                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Accedi al Canale Discord di Gentiluomo Digitale</li>
-                </ul>
-                <a href="https://bytestoretech.sumupstore.com/prodotto/bstop-manager-la-suite-definitiva-per-l-ottimizzazione-di-windows-1" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 20px;" target="_blank">Acquista Ora</a>
-            </div>
-        </section>
-
-        <!-- How to Buy (Sezione Guida aggiornata a pulsante) -->
-        <section class="how-to-buy glass-panel" id="how-to-buy" style="text-align: center; padding: 60px 40px;">
+        <!-- Guida all'Attivazione -->
+        <section class="how-to-buy glass-panel" id="how-to-buy">
             <h2 style="margin-bottom: 20px; font-size: 2.2rem;">📝 Guida all'Attivazione</h2>
-            <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto 35px auto; font-size: 1.1rem;">
-                Il sistema di protezione di BsTop utilizza il tuo ID Dispositivo S/N univoco per generare la licenza personale. 
-                Scopri la procedura passo-passo visitando la nostra guida online completa.
-            </p>
-            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="https://bytestoretech.it/istruzioni-attivazione-liceza-bst/" class="btn btn-primary" target="_blank">📖 Leggi la Guida all'Attivazione</a>
+            
+            <div class="guide-images">
+                <img src="guida1.png" alt="Guida all'attivazione - Passo 1" onclick="openModal('guida1.png')">
+                <img src="guida2.png" alt="Guida all'attivazione - Passo 2" onclick="openModal('guida2.png')">
+            </div>
+
+            <div style="display: flex; justify-content: center;">
                 <a href="https://bytestoretech.it/contatti/" class="btn btn-secondary" target="_blank">Contatta il supporto</a>
             </div>
         </section>
@@ -353,7 +344,7 @@
         <footer class="footer">
             <div class="footer-links">
                 <a href="https://bytestoretech.sumupstore.com" target="_blank">Store</a>
-                <a href="https://www.youtube.com/@Mister-Pc-Kris" target="_blank">YouTube Tutorials</a>
+                <a href="https://www.youtube.com/watch?v=qjsVGp-lEPw&list=PLOojgcuiLoPWxeCHASFbYXlLAFfmg_8JG" target="_blank">YouTube Tutorials</a>
                 <a href="#" target="_blank">Privacy Policy</a>
                 <a href="https://bytestoretech.it/contatti/" target="_blank">Assistenza</a>
             </div>
@@ -437,7 +428,7 @@
         let isDown = false;
         let startX;
         let scrollLeft;
-        let isDragging = false; // To distinguish drag from click
+        let isDragging = false;
 
         // Center Focus Animation
         function updateCarouselFocus() {
@@ -447,7 +438,6 @@
                 const itemCenter = item.offsetLeft + (item.offsetWidth / 2);
                 const distance = Math.abs(center - itemCenter);
                 
-                // If item is close to center (within 250px), scale it up
                 if (distance < 300) {
                     item.classList.add('active');
                 } else {
@@ -456,10 +446,9 @@
             });
         }
 
-        // Call on scroll and init
         slider.addEventListener('scroll', updateCarouselFocus);
         window.addEventListener('resize', updateCarouselFocus);
-        updateCarouselFocus(); // Init
+        updateCarouselFocus();
 
         // Mouse Down (Start Drag)
         slider.addEventListener('mousedown', (e) => {
@@ -481,9 +470,9 @@
         slider.addEventListener('mousemove', (e) => {
             if (!isDown) return;
             e.preventDefault();
-            isDragging = true; // Flag as dragging
+            isDragging = true;
             const x = e.pageX - slider.offsetLeft;
-            const walk = (x - startX) * 2; // Scroll speed
+            const walk = (x - startX) * 2;
             slider.scrollLeft = scrollLeft - walk;
         });
 
@@ -491,7 +480,7 @@
         sliderItems.forEach(item => {
             item.addEventListener('click', (e) => {
                 if (isDragging) {
-                    e.preventDefault(); // Stop click if we were dragging
+                    e.preventDefault();
                     return;
                 }
                 openModal(item.dataset.src);
@@ -500,7 +489,7 @@
 
         // Arrows Click
         prevBtn.addEventListener('click', () => {
-            slider.scrollLeft -= 550; // Larghezza item + gap
+            slider.scrollLeft -= 550;
         });
         nextBtn.addEventListener('click', () => {
             slider.scrollLeft += 550;
